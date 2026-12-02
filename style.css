@@ -1,43 +1,97 @@
-:root {
-  --navy-bg: #0b1e3a;
-  --navy-panel: #12294f;
-  --navy-panel-2: #16325e;
-  --navy-border: #234a82;
-  --navy-text: #e6eefc;
-  --navy-accent: #4c8dff;
-}
+/* =========================================================
+   ЗАДАНИЕ 4. Bootstrap 5 (Mobile First).
+   Сетка, адаптивность и отступы (margin/padding) заданы
+   классами Bootstrap в index.html. Здесь — только оформление
+   (цвета и мелкие уточнения), которых нет во фреймворке.
+   Тёмно-синяя цветовая схема.
+   ========================================================= */
 
-html {
-  font-size: 16px;
+:root {
+    --navy-dark: #0f2447;   /* основной тёмно-синий (шапка, подвал) */
+    --navy-mid: #1b3a63;    /* средний синий */
+    --navy-accent: #2f5d99; /* акцентный синий */
+    --navy-light: #4a86c9;  /* светлый акцент */
+    --navy-hover: #244a7c;  /* hover-состояние */
 }
 
 body {
-  background-color: var(--navy-bg);
-  color: var(--navy-text);
-  font-family: Georgia, "Times New Roman", serif;
-  min-height: 100vh;
+    color: #1a2230;
 }
 
-.panel {
-  background-color: var(--navy-panel);
-  border: 1px solid var(--navy-border);
-  border-radius: 0.5rem;
-  color: var(--navy-text);
+.header,
+.footer {
+    background-color: var(--navy-dark);
 }
 
-.panel-main {
-  background-color: var(--navy-panel-2);
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+.nav-link {
+    color: #dfe9f7;
 }
 
-.panel h1,
-.panel h2 {
-  color: var(--navy-accent);
-  font-weight: 700;
+.nav-link:hover,
+.nav-link:focus {
+    color: #ffffff;
+    text-decoration: underline;
 }
 
+#logo {
+    width: 64px;
+    height: 64px;
+}
+
+.card {
+    border-color: var(--navy-mid);
+    box-shadow: 0 4px 12px rgba(15, 36, 71, 0.12);
+}
+
+.card-title {
+    color: var(--navy-dark);
+}
+
+.table thead th {
+    background-color: var(--navy-accent);
+    color: #ffffff;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #eaf1fa;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--navy-accent);
+    --bs-btn-border-color: var(--navy-accent);
+    --bs-btn-hover-bg: var(--navy-hover);
+    --bs-btn-hover-border-color: var(--navy-hover);
+    --bs-btn-active-bg: var(--navy-hover);
+    --bs-btn-active-border-color: var(--navy-hover);
+    --bs-btn-focus-shadow-rgb: 47, 93, 153;
+}
+
+.form-control:focus,
+.form-check-input:focus {
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 0.25rem rgba(74, 134, 201, 0.25);
+}
+
+fieldset legend {
+    color: var(--navy-dark);
+}
+
+a {
+    color: var(--navy-accent);
+}
+
+a:hover {
+    color: var(--navy-hover);
+}
+
+/* Кнопка на всю ширину на смартфоне, по содержимому — от 768px */
 @media (min-width: 768px) {
-  .panel {
-    min-height: 60vh;
-  }
+    #logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .w-md-auto {
+        width: auto !important;
+    }
 }
